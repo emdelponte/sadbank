@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SADBank</title>
+<meta name="claude:search" content="SADBank is a searchable catalog of standard area diagrams (diagrammatic scales) used to estimate plant disease severity. Visitors filter the collection by crop, pathogen, pathogen group and plant organ, browse diagram images in a table view with the image beside its details, a grid view or a full-screen viewer, see summary statistics and open the source articles. Steel-blue design with light and dark themes, top menu on desktop and bottom tab bar on phones.">
+<meta name="theme-color" content="#3a6a93">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#edf2f7,#0c131b);
+  --surf:light-dark(#ffffff,#141f2b);
+  --surf2:light-dark(#f5f8fb,#1a2734);
+  --ink:light-dark(#14212e,#e4ecf4);
+  --mut:light-dark(#5b6c7d,#93a5b8);
+  --line:light-dark(#d9e2ec,#25364a);
+  --pri:light-dark(#3a6a93,#82b2dc);
+  --pri2:light-dark(#2b5478,#a9cdee);
+  --band:light-dark(#3a6a93,#111d29);
+  --band2:light-dark(#325f86,#0f1923);
+  --onband:#fff;
+  --soft:light-dark(#e3ecf5,#1c2c3d);
+  --leaf:light-dark(#5f9a5c,#7dbb79);
+  --rust:light-dark(#b4602d,#e08b52);
+  --shadow:light-dark(0 1px 2px rgba(20,40,60,.06),0 1px 2px rgba(0,0,0,.4)),light-dark(0 8px 24px -12px rgba(20,40,60,.22),0 8px 24px -12px rgba(0,0,0,.6));
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--pri)}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--band);color:var(--onband);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+header .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:20px;letter-spacing:-.01em;margin-right:auto}
+.brand img{width:38px;height:38px;border-radius:10px;background:#fff;padding:2px;object-fit:contain}
+.brand small{display:block;font-weight:500;font-size:12px;opacity:.75;letter-spacing:0;margin-top:-2px}
+nav.top{display:none;gap:4px}
+nav.top a{color:rgba(255,255,255,.78);text-decoration:none;font-weight:600;font-size:15px;padding:9px 14px;border-radius:10px}
+nav.top a:hover{color:#fff;background:rgba(255,255,255,.1)}
+nav.top a.on{color:#fff;background:rgba(255,255,255,.18)}
+.tbtn{width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.tbtn:hover{background:rgba(255,255,255,.18)}
+.tbtn svg{width:20px;height:20px}
+.tbtn .sun{display:none}
+:root[data-mode=dark] .tbtn .sun{display:block}:root[data-mode=dark] .tbtn .moon{display:none}
+
+/* bottom tabs (mobile) */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--band);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 7px;color:rgba(255,255,255,.68);text-decoration:none;font-size:12px;font-weight:600;min-height:58px}
+nav.tabs a.on{color:#fff}
+nav.tabs a.on svg{background:rgba(255,255,255,.18)}
+nav.tabs svg{width:44px;height:28px;padding:3px 10px;border-radius:999px}
+main{padding-bottom:90px}
+@media(min-width:900px){nav.top{display:flex}nav.tabs{display:none}main{padding-bottom:40px}}
+
+.view{display:none}.view.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+
+/* hero */
+.hero{background:linear-gradient(180deg,var(--band) 0,var(--band2) 100%);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -10% -1px -10%;height:70px;background:var(--bg);border-radius:50% 50% 0 0/100% 100% 0 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding-top:28px;padding-bottom:84px;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 14px;font-weight:800;letter-spacing:-.025em}
+.hero p.lead{font-size:17px;max-width:34em;margin:0 0 24px;color:rgba(255,255,255,.86)}
+.hero .art{display:grid;place-items:center}
+.hero .art img{width:min(480px,62%);-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 74%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 74%,transparent 100%);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+@media(max-width:819px){.hero .art{order:-1}.hero .art img{width:min(230px,58%)}.hero .wrap{padding-top:16px;gap:8px}.cta .btn{flex:1 1 auto}}
+@media(min-width:820px){.hero .art img{width:min(460px,92%)}.hero .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);padding-top:48px;padding-bottom:110px}}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;border:0;background:var(--pri);color:#fff;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;transition:transform .12s,background .12s}
+.btn:hover{transform:translateY(-1px)}
+.btn svg{width:18px;height:18px}
+.hero .btn{background:#fff;color:#22476a}
+.hero .btn.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35)}
+:root[data-mode=dark] .hero .btn{background:var(--pri);color:#0c131b}
+:root[data-mode=dark] .hero .btn.ghost{background:rgba(255,255,255,.06);color:#fff}
+
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:-64px;position:relative;z-index:2}
+@media(min-width:820px){.kpis{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.kpi{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:16px 12px;text-align:center;box-shadow:var(--shadow)}
+.kpi b{display:block;font-size:clamp(26px,4vw,36px);font-weight:800;color:var(--pri);line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--mut);font-weight:600}
+.kpi.x{display:none}@media(min-width:820px){.kpi.x{display:block}}
+
+section.blk{padding:36px 0 8px}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.sh h2{font-size:24px;margin:0;letter-spacing:-.015em}
+.sh p{margin:2px 0 0;color:var(--mut);font-size:15px}
+.sh a{font-weight:700;text-decoration:none}
+
+/* recent scroller */
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:min(260px,72%);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin}
+.strip>*{scroll-snap-align:start}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr));gap:12px}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card h3{font-size:14.5px}.card .pt{font-size:13px}.card .ds,.card .sev .lb{display:none}}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;text-align:left;padding:0;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-3px);border-color:var(--pri)}
+.card .im{aspect-ratio:3/2;overflow:hidden;background:#fff;display:grid;place-items:center;border-bottom:1px solid var(--line);position:relative}
+.card .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:6px}
+.card .yr{position:absolute;top:8px;left:8px;background:var(--band);color:#fff;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px}
+.card .bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
+.card h3{margin:0;font-size:15px;line-height:1.3}
+.card .pt{font-style:italic;color:var(--ink);font-size:14.5px}
+.card .ds{color:var(--mut);font-size:13.5px}
+.card .ct{color:var(--mut);font-size:13px;margin-top:auto;padding-top:8px}
+.noimg{color:#8a9aab;font-size:13px;text-align:center;padding:12px}
+.noimg svg{width:36px;height:36px;display:block;margin:0 auto 4px;opacity:.6}
+
+/* severity range */
+.sev{margin-top:8px}
+.sev .tr{height:7px;border-radius:99px;background:var(--soft);position:relative;overflow:hidden}
+.sev .tr i{position:absolute;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,var(--leaf),var(--rust))}
+.sev .lb{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:3px;font-variant-numeric:tabular-nums}
+
+/* explore */
+.ex-head{background:var(--surf);border-bottom:1px solid var(--line)}
+.ex-head .wrap{padding-top:22px;padding-bottom:18px}
+.ex-head h1{font-size:clamp(28px,4vw,38px);margin:0 0 4px;letter-spacing:-.02em;line-height:1.1}
+.ex-head p{margin:0 0 16px;color:var(--mut)}
+.filters{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@media(min-width:700px){.filters{grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr))}}
+.fld{display:flex;flex-direction:column;gap:4px}
+.fld label{font-size:13px;font-weight:700;color:var(--mut)}
+.fld input,.fld select{min-height:46px;font-size:16px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--surf2);width:100%}
+.fld input:focus,.fld select:focus{border-color:var(--pri);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 25%,transparent)}
+.search{position:relative}
+.search svg{position:absolute;left:13px;bottom:13px;width:20px;height:20px;color:var(--mut)}
+.search input{padding-left:42px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.chip{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surf2);font-weight:600;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip em{font-style:normal;color:var(--mut);font-weight:500;font-size:13px}
+.chip.on{background:var(--pri);border-color:var(--pri);color:#fff}
+:root[data-mode=dark] .chip.on{color:#0c131b}
+.chip.on em{color:inherit;opacity:.8}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 14px;flex-wrap:wrap}
+.bar .n{font-weight:700}
+.bar .n span{color:var(--mut);font-weight:500}
+.sortsel{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surf);padding:0 10px;font-size:15px}
+.linkbtn{background:none;border:0;color:var(--pri);font-weight:700;cursor:pointer;padding:8px 4px;font-size:14px}
+.empty{text-align:center;color:var(--mut);padding:60px 10px}
+
+/* viewer */
+.vw{position:fixed;inset:0;z-index:50;background:rgba(6,12,20,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:12px}
+.vw.on{display:flex}
+.vbox{background:var(--surf);border-radius:20px;width:min(1180px,100%);max-height:100%;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+@media(min-width:900px){.vbox{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);overflow:hidden;height:min(760px,100%)}}
+.vimg{background:#fff;position:relative;display:grid;place-items:center;min-height:300px;border-bottom:1px solid var(--line)}
+@media(min-width:900px){.vimg{border-bottom:0;border-right:1px solid var(--line)}}
+.vimg img{max-width:100%;max-height:min(62vh,700px);object-fit:contain;padding:16px;display:block}
+@media(min-width:900px){.vimg img{max-height:100%;height:100%}}
+.vnav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(20,40,60,.72);color:#fff;cursor:pointer;display:grid;place-items:center}
+.vnav:disabled{opacity:.25;cursor:default}
+.vnav svg{width:22px;height:22px}
+.vprev{left:10px}.vnext{right:10px}
+.vcount{position:absolute;top:12px;left:12px;background:rgba(20,40,60,.78);color:#fff;font-size:13px;font-weight:700;padding:4px 11px;border-radius:999px}
+.vzoom{position:absolute;top:10px;right:10px;color:#22476a;background:rgba(255,255,255,.9);border:1px solid #d9e2ec;border-radius:10px;font-size:13px;font-weight:700;padding:6px 10px;text-decoration:none}
+.vinfo{padding:22px 22px 18px;overflow:auto;display:flex;flex-direction:column}
+.vinfo .x{align-self:flex-end;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surf2);cursor:pointer;display:grid;place-items:center;margin:-8px -8px 0 0}
+.vinfo .x svg{width:20px;height:20px}
+@media(max-width:899px){.vinfo .x{position:fixed;top:22px;right:22px;z-index:3;margin:0;background:var(--surf);box-shadow:var(--shadow)}.vzoom{top:auto;bottom:10px}}
+.vinfo h2{margin:0;font-size:26px;letter-spacing:-.015em;line-height:1.15}
+.vinfo .pt{font-style:italic;font-size:17px;margin:4px 0 2px}
+.vinfo .ds{color:var(--mut);margin:0 0 14px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--pri2);margin:0 6px 6px 0}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 16px;margin:14px 0 16px;font-size:14.5px}
+dt{color:var(--mut);font-weight:600}
+dd{margin:0}
+.vinfo .sev .tr{height:10px}
+.vinfo .ref{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.vinfo .ref b{color:var(--ink)}
+.vinfo .btn{margin-top:12px;width:100%}
+.btn.off{background:var(--soft);color:var(--mut);cursor:default;transform:none}
+
+
+/* list (table) view */
+.vt{display:inline-flex;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px}
+.vt button{border:0;background:none;min-height:38px;min-width:44px;padding:0 12px;border-radius:9px;font-weight:700;font-size:14px;cursor:pointer;color:var(--mut);display:inline-flex;align-items:center;gap:6px}
+.vt button.on{background:var(--pri);color:#fff}
+:root[data-mode=dark] .vt button.on{color:#0c131b}
+.vt svg{width:18px;height:18px}
+@media(max-width:520px){.vt span{display:none}}
+.list{display:flex;flex-direction:column;gap:10px}
+.trow{display:grid;grid-template-columns:150px minmax(0,1fr);background:var(--surf);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);transition:border-color .15s}
+.trow:hover{border-color:var(--pri)}
+.trow .im{background:#fff;display:grid;place-items:center;cursor:zoom-in;position:relative;padding:6px;border:0;border-right:1px solid var(--line);width:100%;min-height:110px}
+.trow .im img{width:100%;height:100%;max-height:130px;object-fit:contain}
+.trow .im .noimg{font-size:11px;padding:4px}.trow .im .noimg svg{width:26px;height:26px}
+.trow .in{padding:12px 16px;display:grid;grid-template-columns:minmax(0,1fr);gap:2px 20px;align-content:center}
+@media(min-width:900px){.trow .in{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.trow .side{grid-column:2;grid-row:1/4}}
+.trow h3{margin:0;font-size:17px;letter-spacing:-.01em;line-height:1.25}
+.trow h3 .y{color:var(--mut);font-weight:600;font-size:14px;margin-left:6px}
+.trow .pt{font-style:italic;font-size:14.5px}
+.trow .ds{color:var(--mut);font-size:13.5px}
+.trow .meta{font-size:13px;color:var(--mut);margin-top:4px}
+.trow .side .sev{margin-top:2px}
+.trow .ft{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13.5px;color:var(--mut);margin-top:6px}
+.trow .ft b{color:var(--ink)}
+.trow .ft a{font-weight:700;text-decoration:none;white-space:nowrap}
+.trow .tag{font-size:11.5px;padding:2px 8px;margin:0 4px 4px 0}
+@media(max-width:600px){.trow{grid-template-columns:96px minmax(0,1fr)}.trow .im{min-height:90px}.trow .in{padding:10px 12px}.trow h3{font-size:15.5px}.trow .pt{font-size:13.5px}.trow .tags,.trow .meta{display:none}.trow .ft{font-size:12.5px}}
+/* stats */
+.st-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:900px){.st-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.panel h3{margin:0 0 2px;font-size:18px}
+.panel .sub{margin:0 0 14px;color:var(--mut);font-size:14px}
+.panel.w{grid-column:1/-1}
+.rows{display:flex;flex-direction:column;gap:7px}
+.row{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 2.6em;align-items:center;gap:10px;font-size:14px;cursor:pointer;border-radius:8px;padding:2px 4px;margin:0 -4px;background:none;border:0;text-align:left}
+.row:hover{background:var(--surf2)}
+.row .l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.row .t{height:14px;border-radius:5px;background:var(--soft);overflow:hidden}
+.row .t i{display:block;height:100%;background:var(--pri);border-radius:5px;transition:width .5s ease}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--mut);font-weight:700}
+.years{display:flex;align-items:flex-end;gap:3px;height:190px;padding-top:10px}
+.years div{flex:1;background:var(--pri);border-radius:4px 4px 0 0;min-height:2px;position:relative;opacity:.9}
+.years div:hover{opacity:1;background:var(--pri2)}
+.yax{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:6px;border-top:1px solid var(--line);padding-top:6px}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;padding:5px 9px;border-radius:8px;z-index:60;display:none;white-space:nowrap}
+.seg{display:inline-flex;background:var(--surf2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;min-height:38px;padding:0 14px;border-radius:9px;font-weight:700;font-size:14px;cursor:pointer;color:var(--mut)}
+.seg button.on{background:var(--surf);color:var(--pri);box-shadow:var(--shadow)}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+@media(min-width:900px){.about{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+.about p{max-width:68ch}
+.people{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.people li{display:flex;gap:10px;align-items:center}
+.people .av{width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--pri2);display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);font-weight:600}
+.status i{width:9px;height:9px;border-radius:50%;background:var(--mut)}
+.status.live i{background:var(--leaf);box-shadow:0 0 0 3px color-mix(in srgb,var(--leaf) 30%,transparent)}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.load{display:grid;place-items:center;padding:80px 0;color:var(--mut)}
+.spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--soft);border-top-color:var(--pri);animation:sp 0.8s linear infinite;margin-bottom:10px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#home"><img src="icon.png" alt=""><span>SADBank<small>Standard area diagrams</small></span></a>
+    <nav class="top" id="topnav">
+      <a href="#home" data-v="home">Home</a>
+      <a href="#explore" data-v="explore">Explore SADs</a>
+      <a href="#stats" data-v="stats">Statistics</a>
+      <a href="#about" data-v="about">About</a>
+    </nav>
+    <button class="tbtn" id="theme" aria-label="Switch light or dark theme" title="Light / dark">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section class="view" id="v-home">
+    <div class="hero">
+      <div class="wrap">
+        <div>
+          <h1>A curated collection of standard area diagrams for plant disease severity</h1>
+          <p class="lead">Find a validated diagrammatic scale for your crop and pathogen, see what each diagram looks like and go straight to the original article.</p>
+          <div class="cta">
+            <a class="btn" href="#explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Explore the database</a>
+            <a class="btn ghost" href="#stats">See the numbers</a>
+          </div>
+        </div>
+        <div class="art"><img src="launch.webp" alt="Illustration of an open vault holding books and sheets of leaf diagrams"></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="kpis" id="kpis">
+        <div class="kpi"><b data-k="sads">–</b><span>SADs</span></div>
+        <div class="kpi"><b data-k="hosts">–</b><span>Hosts</span></div>
+        <div class="kpi"><b data-k="paths">–</b><span>Pathogens</span></div>
+        <div class="kpi x"><b data-k="arts">–</b><span>Articles</span></div>
+        <div class="kpi x"><b data-k="ctry">–</b><span>Countries</span></div>
+      </div>
+      <section class="blk">
+        <div class="sh"><div><h2>Latest additions</h2><p>The most recently published SADs in the collection</p></div><a href="#explore">See all →</a></div>
+        <div class="strip" id="recent"><div class="load"><div class="spin"></div>Loading the collection…</div></div>
+      </section>
+      <section class="blk">
+        <div class="sh"><div><h2>Browse by host</h2><p>Tap a crop to see its diagrams</p></div></div>
+        <div class="chips" id="topcrops"></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- EXPLORE -->
+  <section class="view" id="v-explore">
+    <div class="ex-head">
+      <div class="wrap">
+        <h1>Explore SADs</h1>
+        <p>Filter by crop, pathogen or organ, or search any word in the record.</p>
+        <div class="filters">
+          <div class="fld search"><label for="q">Search</label><input id="q" type="search" placeholder="Crop, pathogen, disease, author…" autocomplete="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+          <div class="fld"><label for="fcrop">Crop</label><select id="fcrop"></select></div>
+          <div class="fld"><label for="fpath">Pathogen</label><select id="fpath"></select></div>
+          <div class="fld"><label for="forg">Organ</label><select id="forg"></select></div>
+        </div>
+        <div class="chips" id="fgroup"></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="bar">
+        <div class="n" id="count"></div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <button class="linkbtn" id="reset" hidden>Clear filters</button>
+          <div class="vt" id="vt" role="group" aria-label="Layout">
+            <button data-view="table" aria-label="Table view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="7" height="6" rx="1"/><rect x="3" y="14" width="7" height="6" rx="1"/><path d="M13 6h8M13 9h5M13 16h8M13 19h5"/></svg><span>Table</span></button>
+            <button data-view="grid" aria-label="Grid view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Grid</span></button>
+          </div>
+          <select class="sortsel" id="sort" aria-label="Sort">
+            <option value="new">Newest first</option>
+            <option value="old">Oldest first</option>
+            <option value="crop">Crop A–Z</option>
+            <option value="path">Pathogen A–Z</option>
+          </select>
+        </div>
+      </div>
+      <div class="list" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="view" id="v-stats">
+    <div class="ex-head"><div class="wrap">
+      <h1>The collection in numbers</h1>
+      <p id="stlead">How SAD research is spread across hosts, pathogens and time.</p>
+    </div></div>
+    <div class="wrap" style="padding-top:20px">
+      <div class="st-grid">
+        <div class="panel w">
+          <h3>SADs published per year</h3>
+          <p class="sub" id="yrsub"></p>
+          <div class="years" id="years"></div>
+          <div class="yax" id="yax"></div>
+        </div>
+        <div class="panel">
+          <div class="sh" style="margin-bottom:8px"><h3>Top 12</h3>
+            <div class="seg" id="seg">
+              <button data-g="crop" class="on">Crop</button><button data-g="pathogen">Pathogen</button><button data-g="country">Country</button>
+            </div>
+          </div>
+          <p class="sub">Number of SADs. Tap a bar to open those diagrams.</p>
+          <div class="rows" id="top"></div>
+        </div>
+        <div class="panel">
+          <h3>Plant organ</h3><p class="sub">Number of SADs by the organ the diagrams depict</p>
+          <div class="rows" id="org"></div>
+        </div>
+        <div class="panel">
+          <h3>Pathogen group</h3><p class="sub">Number of SADs</p>
+          <div class="rows" id="pg"></div>
+        </div>
+        <div class="panel">
+          <h3>Diagram type</h3><p class="sub">How the diagrams were made</p>
+          <div class="rows" id="dt"></div>
+          <h3 style="margin-top:22px">Colour scheme</h3><p class="sub">How the diagrams are rendered</p>
+          <div class="rows" id="col"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="view" id="v-about">
+    <div class="ex-head"><div class="wrap"><h1>About SADBank</h1><p>What the collection is and who keeps it.</p></div></div>
+    <div class="wrap" style="padding-top:22px">
+      <div class="about">
+        <div class="panel">
+          <h3>Project</h3>
+          <p>SADBank is a curated collection of studies on Standard Area Diagram sets (SADs). These are pictorial representations of disease symptoms and/or signs in a plant organ where each diagram depicts a percent diseased area. The SADs are designed in a wide range of styles and are used as tools during or prior to visual assessments of disease severity to “calibrate” a rater’s eye and improve the accuracy, precision and reliability of the estimates.</p>
+          <p>Each record links the diagram set to its host, pathogen, plant organ, severity range, the way the diagrams were made and the article where it was published.</p>
+          <p><span class="status" id="srcstat"><i></i><span>Checking data source…</span></span></p>
+        </div>
+        <div class="panel">
+          <h3>Authors and maintainers</h3>
+          <ul class="people" style="margin:10px 0 18px">
+            <li><span class="av">ED</span>Emerson M. Del Ponte</li>
+            <li><span class="av">IC</span>Ignácio Cazón</li>
+            <li><span class="av">DF</span>Damaris C. Fialho</li>
+          </ul>
+          <h3>Collaborators</h3>
+          <p style="margin-top:6px">Kaíque S. Alves, Sheila M. Andrade, Clive H. Bock, Sami J. Michereff, Sarah J. Pethybridge</p>
+          <h3>Contact</h3>
+          <p style="margin-top:6px"><a href="mailto:delponte@ufv.br">delponte@ufv.br</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer><div class="wrap"><span>SADBank · a collection of SAD research</span><span class="status" id="srcfoot"><i></i><span></span></span></div></footer>
+</main>
+
+<nav class="tabs" id="tabs">
+  <a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>Home</a>
+  <a href="#explore" data-v="explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/></svg>SADs</a>
+  <a href="#stats" data-v="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Stats</a>
+  <a href="#about" data-v="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>About</a>
+</nav>
+
+<div class="vw" id="vw" role="dialog" aria-modal="true" aria-label="Diagram viewer">
+  <div class="vbox">
+    <div class="vimg" id="vimg">
+      <span class="vcount" id="vcount"></span>
+      <a class="vzoom" id="vzoom" target="_blank" rel="noopener">Full size ↗</a>
+      <img id="vpic" alt="">
+      <button class="vnav vprev" id="vprev" aria-label="Previous diagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button class="vnav vnext" id="vnext" aria-label="Next diagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+    <div class="vinfo" id="vinfo"></div>
+  </div>
+</div>
+<div class="tip" id="tip"></div>
+
+<script>
+{
+// ---- config ----
+const SHEET_ID='1oBa_OIko04157D0-Z0tV7dN8BJxq9fAjEfbOkoSKy5s';
+const LIVE_URL=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&sheet=all-data`;
+const SNAPSHOT='data.csv', SNAP_DATE='11 Dec 2026';
+const IMG_DIR='imgs/', TH_DIR='thumbs/';
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s??'').replace(/\s+/g,' ').trim();
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+// ---- theme ----
+const root=document.documentElement;
+const mq=matchMedia('(prefers-color-scheme: dark)');
+function applyTheme(m){root.dataset.theme=m;root.dataset.mode=m;document.querySelector('meta[name=theme-color]').content=m==='dark'?'#111d29':'#3a6a93'}
+let mode=store.get('sadbank-theme')==='dark'?'dark':'light';
+applyTheme(mode);
+$('#theme').addEventListener('click',()=>{mode=mode==='dark'?'light':'dark';applyTheme(mode);store.set('sadbank-theme',mode)});
+
+// ---- CSV ----
+function parseCSV(t){
+  const rows=[];let r=[],f='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;
+    else if(c===','){r.push(f);f=''}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);rows.push(r);r=[];f=''}
+    else f+=c}
+  if(f!==''||r.length){r.push(f);rows.push(r)}
+  const h=rows.shift().map(s=>s.trim());
+  return rows.filter(x=>x.some(v=>v!=='')).map(x=>Object.fromEntries(h.map((k,i)=>[k,x[i]??''])));
+}
+// same logic as the Shiny app: one record per citation × diagram set
+function build(raw){
+  const seen=new Set(),out=[],dk=new Set();
+  for(const r of raw){
+    const author=norm(r.author),year=norm(r.pub_year).replace(/\.0$/,'');
+    if(!norm(r.crop)&&!norm(r.pathogen))continue;
+    const k=author+'|'+year+'|'+norm(r.diag_id);
+    if(seen.has(k))continue;seen.add(k);
+    const s={
+      year:+year||null,crop:norm(r.crop),pathogen:norm(r.pathogen),group:norm(r.pathogen_group),
+      organ:cap(norm(r.organ).toLowerCase()),cit:(author+' '+year).trim(),link:norm(r.link),image:norm(r.image),
+      dis:norm(r.dis_name),journal:norm(r.journal),country:norm(r.country),lang:norm(r.lang),
+      n:norm(r.n_diagrams),min:parseFloat(r.min_sev),max:parseFloat(r.max_sev),
+      dtype:norm(r.diag_type),col:norm(r.col_type),dev:norm(r.img_dev),quant:norm(r.sev_quant),valid:norm(r.validation)
+    };
+    const d=[s.year,s.crop,s.pathogen,s.group,s.organ,s.cit,s.link,s.image].join('|');
+    if(dk.has(d))continue;dk.add(d);
+    s.txt=[s.crop,s.pathogen,s.group,s.organ,s.cit,s.dis,s.journal,s.country,s.year].join(' ').toLowerCase();
+    out.push(s);
+  }
+  out.sort((a,b)=>(b.year||0)-(a.year||0));
+  out.forEach((s,i)=>s.id=i);
+  return out;
+}
+async function fetchText(url,ms){
+  const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);
+  try{const r=await fetch(url,{signal:c.signal,cache:'no-store'});if(!r.ok)throw new Error(r.status);return await r.text()}finally{clearTimeout(t)}
+}
+async function load(){
+  try{const t=await fetchText(LIVE_URL,7000);const raw=parseCSV(t);if(raw.length>20&&'crop' in raw[0])return{raw,live:true}}catch(e){}
+  const t=await fetchText(SNAPSHOT,15000);return{raw:parseCSV(t),live:false};
+}
+
+// ---- images ----
+const imgName=f=>f.replace(/\.(png|pgn|jpe?g|webp|gif)$/i,'');
+function imgSrc(s){return s.image?IMG_DIR+encodeURIComponent(imgName(s.image))+'.webp':''}
+const NOIMG='<div class="noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/></svg>Image not available yet</div>';
+// fallback: 185.1.png -> 185.webp, then placeholder
+window.sadImgErr=function(img){
+  const base=img.dataset.n||'';const p=base.split('.')[0];
+  if(!img.dataset.t&&p&&p!==base){img.dataset.t=1;img.src=TH_DIR+encodeURIComponent(p)+'.webp';return}
+  const w=document.createElement('div');w.innerHTML=NOIMG;img.replaceWith(w.firstChild);
+};
+const imgTag=(s,cls='')=>s.image?`<img class="${cls}" loading="lazy" decoding="async" src="${esc(TH_DIR+encodeURIComponent(imgName(s.image))+'.webp')}" data-n="${esc(imgName(s.image))}" alt="${esc(s.crop+' – '+s.pathogen+' diagram set')}" onerror="sadImgErr(this)">`:NOIMG;
+
+const fmt=v=>isFinite(v)?(+v.toFixed(2)).toString():'?';
+function sevBar(s){
+  if(!isFinite(s.min)||!isFinite(s.max))return'';
+  const a=Math.max(0,Math.min(100,s.min)),b=Math.max(a,Math.min(100,s.max));
+  return `<div class="sev" title="Severity range of the diagrams"><div class="tr"><i style="left:${a}%;width:${Math.max(1.5,b-a)}%"></i></div><div class="lb"><span>${fmt(s.min)}%</span><span>${fmt(s.max)}%</span></div></div>`;
+}
+const card=s=>`<button class="card" data-id="${s.id}" aria-label="${esc(s.crop+', '+s.pathogen+', '+s.cit)}">
+  <div class="im">${imgTag(s)}${s.year?`<span class="yr">${esc(s.year)}</span>`:''}</div>
+  <div class="bd"><h3>${esc(s.crop)}</h3><div class="pt">${esc(s.pathogen)}</div>${s.dis?`<div class="ds">${esc(s.dis)}${s.organ?' · '+esc(s.organ):''}</div>`:''}${sevBar(s)}<div class="ct">${esc(s.cit)}</div></div></button>`;
+
+const VALID={Unaided_aided:'Unaided vs aided',only_aided:'Aided only',No_validation:'Not validated',Aided:'Aided only'};
+const trow=s=>`<article class="trow">
+  <button class="im" data-open="${s.id}" aria-label="Open ${esc(s.crop)} diagram set">${imgTag(s)}</button>
+  <div class="in">
+    <div><h3>${esc(s.crop)}${s.year?`<span class="y">${esc(s.year)}</span>`:''}</h3><div class="pt">${esc(s.pathogen)}</div>${s.dis?`<div class="ds">${esc(s.dis)}</div>`:''}</div>
+    <div class="side"><div class="tags">${[s.group,s.organ,s.dtype,s.col].filter(Boolean).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>${sevBar(s)}
+    <div class="meta">${[s.n&&s.n+' diagrams',VALID[s.valid]||s.valid,s.country].filter(Boolean).map(esc).join(' · ')}</div></div>
+    <div class="ft"><span><b>${esc(s.cit)}</b>${s.journal?' · '+esc(s.journal):''}</span>${/^https?:\/\//i.test(s.link)?`<a href="${esc(s.link)}" target="_blank" rel="noopener">View article ↗</a>`:''}</div>
+  </div></article>`;
+
+// ---- state ----
+let DATA=[],LIST=[],cur=-1;
+const F={q:'',crop:'',path:'',org:'',group:'',sort:'new',view:store.get('sadbank-view')==='grid'?'grid':'table'};
+const count=(arr,k)=>{const m=new Map();for(const s of arr){const v=s[k];if(!v)continue;m.set(v,(m.get(v)||0)+1)}return[...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))};
+const uniq=(arr,k)=>[...new Set(arr.map(s=>s[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+const opts=(arr,sel,all)=>`<option value="">${all}</option>`+arr.map(v=>`<option${v===sel?' selected':''}>${esc(v)}</option>`).join('');
+
+function fillSelects(){
+  const base=DATA.filter(s=>!F.group||s.group===F.group);
+  $('#fcrop').innerHTML=opts(uniq(base,'crop'),F.crop,'All crops');
+  const pb=base.filter(s=>!F.crop||s.crop===F.crop);
+  if(F.path&&!pb.some(s=>s.pathogen===F.path))F.path='';
+  $('#fpath').innerHTML=opts(uniq(pb,'pathogen'),F.path,'All pathogens');
+  const ob=pb.filter(s=>!F.path||s.pathogen===F.path);
+  if(F.org&&!ob.some(s=>s.organ===F.org))F.org='';
+  $('#forg').innerHTML=opts(uniq(ob,'organ'),F.org,'All organs');
+  $('#fgroup').innerHTML=`<button class="chip${F.group?'':' on'}" data-g="">All groups <em>${DATA.length}</em></button>`+count(DATA,'group').map(([g,n])=>`<button class="chip${F.group===g?' on':''}" data-g="${esc(g)}">${esc(g)} <em>${n}</em></button>`).join('');
+}
+function applyFilters(){
+  const q=F.q.toLowerCase().split(/\s+/).filter(Boolean);
+  LIST=DATA.filter(s=>(!F.crop||s.crop===F.crop)&&(!F.path||s.pathogen===F.path)&&(!F.org||s.organ===F.org)&&(!F.group||s.group===F.group)&&q.every(w=>s.txt.includes(w)));
+  const by={new:(a,b)=>(b.year||0)-(a.year||0),old:(a,b)=>(a.year||0)-(b.year||0),crop:(a,b)=>a.crop.localeCompare(b.crop)||(b.year-a.year),path:(a,b)=>a.pathogen.localeCompare(b.pathogen)}[F.sort];
+  LIST.sort(by);
+  $('#count').innerHTML=`${LIST.length} <span>of ${DATA.length} SADs</span>`;
+  $('#reset').hidden=!(F.q||F.crop||F.path||F.org||F.group);
+  const g=$('#grid');g.className=F.view==='grid'?'grid':'list';
+  document.querySelectorAll('#vt button').forEach(b=>{b.classList.toggle('on',b.dataset.view===F.view);b.setAttribute('aria-pressed',b.dataset.view===F.view)});
+  g.innerHTML=LIST.length?LIST.map(F.view==='grid'?card:trow).join(''):'<div class="empty" style="grid-column:1/-1">No diagrams match these filters.</div>';
+}
+function refresh(){fillSelects();applyFilters()}
+
+// ---- viewer ----
+function openViewer(id,list){
+  LISTV=list||LIST;cur=LISTV.findIndex(s=>s.id===id);if(cur<0){LISTV=DATA;cur=DATA.findIndex(s=>s.id===id)}
+  renderViewer();$('#vw').classList.add('on');document.body.style.overflow='hidden';$('#vinfo .x')?.focus();
+}
+let LISTV=[];
+function renderViewer(){
+  const s=LISTV[cur];if(!s)return;
+  const pic=$('#vpic');
+  const holder=$('#vimg');holder.querySelector('.noimg')?.remove();
+  if(s.image){
+    if(!pic.isConnected){holder.insertBefore(pic,$('#vprev'))}
+    pic.style.display='';pic.dataset.t='';pic.dataset.n=imgName(s.image);
+    pic.onerror=()=>{const p=pic.dataset.n.split('.')[0];if(!pic.dataset.t&&p!==pic.dataset.n){pic.dataset.t=1;pic.src=IMG_DIR+encodeURIComponent(p)+'.webp';$('#vzoom').href=pic.src}else{pic.style.display='none';holder.insertAdjacentHTML('beforeend',NOIMG)}};
+    pic.src=imgSrc(s);pic.alt=s.crop+' – '+s.pathogen+' diagram set';$('#vzoom').href=imgSrc(s);$('#vzoom').hidden=false;
+  }else{pic.style.display='none';holder.insertAdjacentHTML('beforeend',NOIMG);$('#vzoom').hidden=true}
+  $('#vcount').textContent=`${cur+1} of ${LISTV.length}`;
+  $('#vprev').disabled=cur<=0;$('#vnext').disabled=cur>=LISTV.length-1;
+  const row=(k,v)=>v?`<dt>${k}</dt><dd>${esc(v)}</dd>`:'';
+  const validMap={Unaided_aided:'Unaided vs aided',only_aided:'Aided only',No_validation:'Not validated',Aided:'Aided only'};
+  $('#vinfo').innerHTML=`<button class="x" aria-label="Close viewer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2>${esc(s.crop)}</h2><div class="pt">${esc(s.pathogen)}</div><p class="ds">${esc(s.dis)}</p>
+    <div>${[s.group,s.organ,s.dtype,s.col].filter(Boolean).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
+    ${isFinite(s.min)?`<div style="margin-top:10px;font-size:14px;font-weight:700">Severity range${s.n?` · ${esc(s.n)} diagrams`:''}</div>${sevBar(s)}`:''}
+    <dl>${row('Validation',validMap[s.valid]||s.valid)}${row('Image made on',s.dev)}${row('Severity measured with',s.quant)}${row('Country',s.country)}${row('Language',s.lang)}</dl>
+    <div class="ref"><b>${esc(s.cit)}</b>${s.journal?`<br>${esc(s.journal)}`:''}
+    ${/^https?:\/\//i.test(s.link)?`<a class="btn" href="${esc(s.link)}" target="_blank" rel="noopener">View article ↗</a>`:`<span class="btn off">No article link yet</span>`}</div>`;
+}
+function closeViewer(){$('#vw').classList.remove('on');document.body.style.overflow=''}
+function step(d){const n=cur+d;if(n<0||n>=LISTV.length)return;cur=n;renderViewer()}
+
+// ---- home ----
+function renderHome(){
+  const K={sads:DATA.length,hosts:uniq(DATA,'crop').length,paths:uniq(DATA,'pathogen').length,arts:uniq(DATA,'cit').length,ctry:uniq(DATA,'country').length};
+  document.querySelectorAll('[data-k]').forEach(b=>countUp(b,K[b.dataset.k]));
+  $('#recent').innerHTML=DATA.slice(0,12).map(card).join('');
+  $('#topcrops').innerHTML=count(DATA,'crop').slice(0,18).map(([c,n])=>`<button class="chip" data-crop="${esc(c)}">${esc(c)} <em>${n}</em></button>`).join('')+`<a class="chip" href="#explore">All ${uniq(DATA,'crop').length} hosts →</a>`;
+}
+function countUp(el,to){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=to;return}
+  const t0=performance.now(),d=900;const f=t=>{const p=Math.min(1,(t-t0)/d);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f);
+}
+
+// ---- stats ----
+let G='crop';
+function bars(el,pairs,key){
+  const mx=Math.max(1,...pairs.map(p=>p[1]));
+  el.innerHTML=pairs.map(([l,n])=>`<button class="row" data-k="${key}" data-v="${esc(l)}" title="${esc(l)}: ${n}"><span class="l">${esc(l)}</span><span class="t"><i style="width:${n/mx*100}%"></i></span><span class="v">${n}</span></button>`).join('');
+}
+function renderStats(){
+  bars($('#top'),count(DATA,G).slice(0,12),G);
+  bars($('#pg'),count(DATA,'group'),'group');
+  bars($('#org'),count(DATA,'organ').slice(0,12),'organ');
+  bars($('#dt'),count(DATA,'dtype'),'dtype');
+  bars($('#col'),count(DATA,'col'),'col');
+  const ys=DATA.map(s=>s.year).filter(Boolean);const y0=Math.min(...ys),y1=Math.max(...ys);
+  const c=new Map();ys.forEach(y=>c.set(y,(c.get(y)||0)+1));const mx=Math.max(...c.values());
+  let h='';for(let y=y0;y<=y1;y++){const n=c.get(y)||0;h+=`<div style="height:${n/mx*100}%" data-tip="${y}: ${n} SAD${n===1?'':'s'}"></div>`}
+  $('#years').innerHTML=h;
+  const span=y1-y0;const ticks=[y0,Math.round(y0+span/4),Math.round(y0+span/2),Math.round(y0+3*span/4),y1];
+  $('#yax').innerHTML=ticks.map(t=>`<span>${t}</span>`).join('');
+  const best=[...c].sort((a,b)=>b[1]-a[1])[0];
+  const recent=ys.filter(y=>y>=y1-9).length;
+  $('#yrsub').textContent=`${y0}–${y1}. Peak in ${best[0]} with ${best[1]} SADs; ${recent} published in the last ten years of the record.`;
+}
+
+// ---- routing ----
+const VIEWS=['home','explore','stats','about'];
+function route(){
+  const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'home';
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  document.querySelectorAll('[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+  if(VIEWS.includes(h))window.scrollTo({top:0});
+}
+addEventListener('hashchange',route);route();
+
+// ---- events ----
+document.addEventListener('click',e=>{
+  const vb=e.target.closest('#vt button');if(vb){F.view=vb.dataset.view;store.set('sadbank-view',F.view);applyFilters();return}
+  const op=e.target.closest('[data-open]');if(op){openViewer(+op.dataset.open,LIST);return}
+  const c=e.target.closest('.card');if(c){const id=+c.dataset.id;openViewer(id,c.closest('#grid')?LIST:DATA);return}
+  const g=e.target.closest('#fgroup .chip');if(g){F.group=g.dataset.g;refresh();return}
+  const tc=e.target.closest('[data-crop]');if(tc){Object.assign(F,{q:'',crop:tc.dataset.crop,path:'',org:'',group:''});$('#q').value='';refresh();location.hash='explore';return}
+  const r=e.target.closest('.row');if(r){const k=r.dataset.k,v=r.dataset.v;Object.assign(F,{q:'',crop:'',path:'',org:'',group:''});
+    if(k==='crop')F.crop=v;else if(k==='pathogen')F.path=v;else if(k==='organ')F.org=v;else if(k==='group')F.group=v;else{F.q=v}
+    $('#q').value=F.q;refresh();location.hash='explore';return}
+  const sg=e.target.closest('#seg button');if(sg){G=sg.dataset.g;document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b===sg));bars($('#top'),count(DATA,G).slice(0,12),G);return}
+  if(e.target.closest('#vinfo .x')||e.target.id==='vw'){closeViewer();return}
+});
+let qt;$('#q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{F.q=e.target.value.trim();applyFilters()},150)});
+$('#fcrop').addEventListener('change',e=>{F.crop=e.target.value;F.path='';refresh()});
+$('#fpath').addEventListener('change',e=>{F.path=e.target.value;refresh()});
+$('#forg').addEventListener('change',e=>{F.org=e.target.value;applyFilters()});
+$('#sort').addEventListener('change',e=>{F.sort=e.target.value;applyFilters()});
+$('#reset').addEventListener('click',()=>{Object.assign(F,{q:'',crop:'',path:'',org:'',group:''});$('#q').value='';refresh()});
+$('#vprev').addEventListener('click',()=>step(-1));$('#vnext').addEventListener('click',()=>step(1));
+addEventListener('keydown',e=>{if(!$('#vw').classList.contains('on'))return;if(e.key==='Escape')closeViewer();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+let tx=null;$('#vimg').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+$('#vimg').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)step(dx<0?1:-1);tx=null});
+const tip=$('#tip');
+$('#years').addEventListener('pointermove',e=>{const d=e.target.closest('[data-tip]');if(!d){tip.style.display='none';return}tip.textContent=d.dataset.tip;tip.style.display='block';tip.style.left=Math.min(innerWidth-120,e.clientX+12)+'px';tip.style.top=(e.clientY-34)+'px'});
+$('#years').addEventListener('pointerleave',()=>tip.style.display='none');
+
+// ---- boot ----
+load().then(({raw,live})=>{
+  DATA=build(raw);
+  const msg=live?'Live data from the SADBank Google Sheet':`Data snapshot from ${SNAP_DATE}`;
+  for(const id of['#srcstat','#srcfoot']){const el=$(id);el.classList.toggle('live',live);el.lastElementChild.textContent=msg}
+  renderHome();refresh();renderStats();
+}).catch(err=>{
+  $('#recent').innerHTML='<div class="empty">Could not load the collection. Please reload the page.</div>';console.error(err);
+});
+}
+</script>
+</body>
+</html>
