@@ -1,0 +1,40 @@
+# Converts any new image in imgs/ to WebP and creates its thumbnail,
+# then commits the result. Upload a PNG/JPG to imgs/ (same name as in
+# the Google Sheet "image" column) and this runs by itself.
+name: Optimize images
+
+on:
+  push:
+    paths:
+      - "imgs/**"
+      - "scripts/build_images.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: images
+  cancel-in-progress: false
+
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - run: python scripts/build_images.py
+      - name: Commit optimized images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add -A imgs thumbs
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+          else
+            git commit -m "Optimize images"
+            git push
+          fi
